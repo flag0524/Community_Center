@@ -42,7 +42,7 @@ jobs:
           docker logs jori-mariadb
           exit 1
 
-      - uses: astral-sh/setup-uv@v10.4.0 # v8부터 주 버전 태그가 없어 전체 버전으로 적는다
+      - uses: astral-sh/setup-uv@v10.4.2 # v8부터 주 버전 태그가 없어 전체 버전으로 적는다
         with:
           enable-cache: true
           cache-dependency-glob: apps/api/uv.lock
@@ -69,7 +69,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.4.0 # v8부터 주 버전 태그가 없어 전체 버전으로 적는다
+      - uses: astral-sh/setup-uv@v10.4.2 # v8부터 주 버전 태그가 없어 전체 버전으로 적는다
       - run: uv audit --frozen --preview-features audit
         working-directory: apps/api
       - uses: pnpm/action-setup@v6 # 버전은 package.json의 packageManager를 따른다
@@ -90,7 +90,7 @@ jobs:
           node-version: 22
           cache: pnpm
       # 웹 계약(api-client)은 API의 OpenAPI에서 만들므로 Python 환경이 필요하다
-      - uses: astral-sh/setup-uv@v10.4.0 # v8부터 주 버전 태그가 없어 전체 버전으로 적는다
+      - uses: astral-sh/setup-uv@v10.4.2 # v8부터 주 버전 태그가 없어 전체 버전으로 적는다
         with:
           enable-cache: true
           cache-dependency-glob: apps/api/uv.lock
